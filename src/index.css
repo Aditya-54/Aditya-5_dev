@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply antialiased transition-colors duration-300;
+  }
+
+  ::selection {
+    @apply bg-black text-white dark:bg-white dark:text-black;
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply py-24 px-6 md:px-12 lg:px-24 max-w-[1400px] mx-auto;
+  }
+  
+  /* Gigantic two-tone text style for sections (e.g. "My Projects") */
+  .heading-giant {
+    @apply text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter mb-12;
+  }
+  
+  .heading-white-part {
+    @apply text-black dark:text-white;
+  }
+  
+  .heading-gray-part {
+    @apply text-muted-light dark:text-muted-dark;
+  }
+
+  .border-box {
+    @apply border border-gray-200 dark:border-gray-800 transition-colors;
+  }
+}
+
+/* Custom scrollbar for webkit */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 dark:bg-gray-800 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-400 dark:bg-gray-600;
+}
