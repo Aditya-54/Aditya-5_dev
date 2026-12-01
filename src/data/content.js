@@ -16,14 +16,13 @@ export const profile = {
     school: 'Bennett University, Noida',
     degree: 'B.Tech, Computer Science & Engineering',
     period: 'Aug 2023 – May 2027',
-    cgpa: '9.12',
   },
 };
 
 // The "role lens": recruiters pick what they're hiring for and the whole page re-focuses.
 export const roles = [
   { id: 'all', label: 'Everything', tagline: 'Software engineer who ships backends, products and AI systems.' },
-  { id: 'backend', label: 'Java & Backend', tagline: 'Java 21 + Spring Boot engineer: concurrency, clean APIs, systems that do not fall over.' },
+  { id: 'backend', label: 'Backend', tagline: 'Backend engineer across Java, Python and Node: clean APIs, real-time systems, and services that do not fall over.' },
   { id: 'fullstack', label: 'Full-Stack', tagline: 'Full-stack developer shipping deployed MERN, Next.js and real-time apps.' },
   { id: 'ai', label: 'GenAI & ML', tagline: 'AI engineer building RAG, agents, speech and computer-vision pipelines, plus published NLP research.' },
   { id: 'data', label: 'Data Science', tagline: 'Data scientist working across forecasting, statistics and model evaluation.' },
@@ -31,7 +30,7 @@ export const roles = [
 ];
 
 export const stats = [
-  { value: '9.12', label: 'CGPA', note: 'B.Tech CSE, Bennett University' },
+  { value: '5', label: 'Live deployments', note: 'Running in production' },
   { value: '1700+', label: 'LeetCode', note: '400+ problems · top 10%' },
   { value: '3★', label: 'CodeChef', note: 'Max 1600+' },
   { value: '500+', label: 'GitHub contributions', note: 'Across 40+ repos' },
@@ -214,19 +213,21 @@ export const projects = [
   {
     id: 'edumedha',
     title: 'Edumedha',
-    subtitle: 'Creative marketplace for social impact',
+    subtitle: 'Client project · social-impact marketplace',
     year: 2024,
     category: 'fullstack',
     roles: ['fullstack', 'product'],
+    client: true,
     live: 'https://edumedha-market-place.vercel.app/',
     shot: shot('edumedha'),
     tallShot: true,
     repo: 'https://github.com/Aditya-54/Edumedha-market-place',
     tech: ['Next.js', 'TypeScript', 'Vercel'],
     metric: { value: '100%', label: 'proceeds to education' },
-    summary: 'A marketplace for handmade products where every purchase funds education and skill programmes for underprivileged youth.',
+    summary: 'Built for a client, Edumedha: a marketplace for handmade products where every purchase funds education and skill programmes for underprivileged youth.',
     bullets: [
-      'Storefront, mission and contact pages plus an admin area for managing listings.',
+      'Delivered for a real customer: turned their mission and requirements into a live storefront their buyers use.',
+      'Storefront, mission and contact pages plus an admin area so the client can manage their own listings.',
       'Built with Next.js + TypeScript and deployed on Vercel.',
     ],
   },
@@ -495,16 +496,49 @@ export const experience = [
 ];
 
 export const skillGroups = [
-  { title: 'Languages', roles: ['all', 'backend', 'fullstack', 'ai', 'data'], items: ['Java', 'Python', 'JavaScript', 'TypeScript', 'C++', 'SQL', 'C'] },
-  { title: 'Core Java', roles: ['backend'], items: ['Collections', 'Concurrency', 'Virtual Threads', 'Executors', 'Streams', 'Records & Sealed types', 'JUnit 5'] },
-  { title: 'Backend', roles: ['backend', 'fullstack'], items: ['Spring Boot', 'Spring Security', 'Spring Data JPA', 'Spring AI', 'Django / DRF', 'FastAPI', 'Node.js', 'Express', 'REST', 'WebSockets'] },
+  { title: 'Languages', roles: ['all', 'backend', 'fullstack', 'ai', 'data'], items: ['Python', 'JavaScript', 'TypeScript', 'Java', 'C++', 'SQL', 'C'] },
+  { title: 'Backend', roles: ['backend', 'fullstack'], items: ['Node.js', 'Express', 'FastAPI', 'Django / DRF', 'Spring Boot', 'REST', 'WebSockets', 'Redis caching', 'JWT auth'] },
   { title: 'Frontend', roles: ['fullstack'], items: ['React', 'Next.js', 'Tailwind', 'React Router', 'Context API', 'WebRTC'] },
   { title: 'Data & Infra', roles: ['backend', 'fullstack', 'data'], items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'pgvector', 'Docker', 'GitHub Actions', 'AWS', 'Vercel', 'Render'] },
   { title: 'GenAI', roles: ['ai', 'product'], items: ['RAG', 'AI agents', 'MCP', 'LangGraph', 'LLaMA 3', 'Groq', 'OpenAI', 'ChromaDB', 'Prompt engineering'] },
   { title: 'ML & Vision', roles: ['ai', 'data'], items: ['PyTorch', 'YOLOv8', 'OpenCV', 'CNN / BiLSTM', 'Whisper', 'Librosa', 'Quantization'] },
   { title: 'Data Science', roles: ['data'], items: ['Pandas', 'NumPy', 'Scikit-learn', 'XGBoost', 'ARIMA / SARIMAX', 'Hypothesis testing', 'Feature engineering'] },
   { title: 'Fundamentals', roles: ['all', 'backend', 'fullstack', 'ai', 'data'], items: ['DSA', 'OOP', 'DBMS', 'Operating Systems', 'Networks', 'System Design', 'LLD'] },
+  { title: 'Java ecosystem', roles: ['backend'], items: ['Spring Security', 'Spring Data JPA', 'Spring AI', 'Concurrency', 'JUnit 5', 'Maven'] },
 ];
+
+/** Primary programming languages per project, for the "filter by language" control. */
+const projectLanguages = {
+  clippy: ['Java'], intelliride: ['Java'], creatoros: ['Java', 'TypeScript'], 'seat-engine': ['Java'],
+  'payment-journey': ['TypeScript', 'Python'], careconnect: ['Python'], lumenrtc: ['JavaScript', 'Python'],
+  hungerheaven: ['JavaScript'], upsc: ['TypeScript'], edumedha: ['TypeScript'], voxprep: ['Python', 'TypeScript'],
+  'shorts-engine': ['Python'], mangascribe: ['Python', 'TypeScript'], matsya: ['Python'], raga: ['Python'],
+  football: ['Python'], recapture: ['Python'], election: ['Python'], transvolt: ['Python'],
+  'finance-agent': ['Python'], lexiswap: ['JavaScript', 'Python'], 'issue-radar': ['JavaScript'], netview: ['Python'],
+};
+projects.forEach((p) => { p.languages = projectLanguages[p.id] || []; });
+
+export const languageColors = { Python: '#3572A5', JavaScript: '#f1e05a', TypeScript: '#3178c6', Java: '#b07219' };
+export const languages = ['Python', 'JavaScript', 'TypeScript', 'Java'];
+
+/** Order of the headline projects in the grid (a mix of stacks, deployed work first). */
+export const spotlight = ['lumenrtc', 'voxprep', 'hungerheaven', 'clippy', 'shorts-engine', 'intelliride'];
+
+/** Role-specific resumes; `roles` decides which one the page offers for the current lens. */
+const resumeFile = (name) => `${import.meta.env.BASE_URL}resumes/${name}`;
+export const resumes = [
+  { id: 'sde', title: 'Software Engineer', bestFor: 'SDE / SWE generalist roles', roles: ['all'], file: resumeFile('Aditya_Sharma_Software_Engineer_Resume.pdf') },
+  { id: 'backend', title: 'Backend Engineer', bestFor: 'Django, FastAPI, Redis, real-time systems', roles: ['backend'], file: resumeFile('Aditya_Sharma_Backend_Resume.pdf') },
+  { id: 'java', title: 'Java Developer', bestFor: 'Core Java & Spring Boot roles', roles: [], file: resumeFile('Aditya_Sharma_Java_Developer_Resume.pdf') },
+  { id: 'fullstack', title: 'Full-Stack Developer', bestFor: 'MERN, React and Next.js roles', roles: ['fullstack'], file: resumeFile('Aditya_Sharma_Full_Stack_Resume.pdf') },
+  { id: 'genai', title: 'GenAI / LLM Engineer', bestFor: 'RAG, agents and LLM products', roles: ['ai'], file: resumeFile('Aditya_Sharma_GenAI_Resume.pdf') },
+  { id: 'research', title: 'AI / ML Research', bestFor: 'ML, NLP and research internships', roles: [], file: resumeFile('Aditya_Sharma_AI_ML_Research_Resume.pdf') },
+  { id: 'data', title: 'Data Scientist', bestFor: 'Forecasting, statistics and ML', roles: ['data'], file: resumeFile('Aditya_Sharma_Data_Science_Resume.pdf') },
+  { id: 'product', title: 'Business / Product Analyst', bestFor: "Product, consulting and founder's office", roles: ['product'], file: resumeFile('Aditya_Sharma_Business_Product_Resume.pdf') },
+];
+resumes.forEach((r) => { r.thumb = r.file.replace(/\.pdf$/, '.jpg'); });
+
+export const resumeForLens = (lens) => resumes.find((r) => r.roles.includes(lens)) || resumes[0];
 
 /** Smaller or older builds, listed compactly. */
 export const archive = [

@@ -1,12 +1,13 @@
 import React from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowDown, Github, Link2, Linkedin, MapPin } from 'lucide-react';
-import { profile, roles, stats } from '../data/content';
+import { ArrowDown, Download, Github, Link2, Linkedin, MapPin } from 'lucide-react';
+import { profile, resumeForLens, roles, stats } from '../data/content';
 import { useLens } from '../lib/lens';
 
 const Hero = ({ actions }) => {
   const { lens, setLens } = useLens();
   const current = roles.find((r) => r.id === lens);
+  const resume = resumeForLens(lens);
 
   const shareView = async () => {
     try {
@@ -98,6 +99,9 @@ const Hero = ({ actions }) => {
         >
           <a href="#work" className="btn-primary">
             See the work <ArrowDown size={16} />
+          </a>
+          <a href={resume.file} download className="btn-ghost">
+            <Download size={16} /> {lens === 'all' ? 'Download resume' : `${resume.title} resume`}
           </a>
           <a href={profile.github} target="_blank" rel="noreferrer" className="btn-ghost">
             <Github size={16} /> GitHub

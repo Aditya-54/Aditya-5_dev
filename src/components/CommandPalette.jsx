@@ -1,6 +1,15 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, Copy, FolderGit2, Hash, MonitorPlay, Moon, Search, SlidersHorizontal } from 'lucide-react';
-import { profile, projects, roles } from '../data/content';
+import { ArrowRight, Copy, Download, FolderGit2, Hash, MonitorPlay, Moon, Search, SlidersHorizontal } from 'lucide-react';
+import { profile, projects, resumes, roles } from '../data/content';
+
+function downloadFile(url) {
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = '';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
 import { useLens } from '../lib/lens';
 import Modal from './Modal';
 import { sections } from './Navbar';
@@ -19,6 +28,7 @@ const CommandPalette = ({ open, onClose, actions }) => {
       ...projects.map((p) => ({ id: `p-${p.id}`, group: 'Projects', label: p.title, hint: p.subtitle, Icon: FolderGit2, run: () => actions.openProject(p), keywords: p.tech.join(' ') })),
       ...projects.filter((p) => p.live).map((p) => ({ id: `l-${p.id}`, group: 'Live preview', label: `Preview ${p.title}`, Icon: MonitorPlay, run: () => actions.openPreview(p.title, p.live) })),
       ...roles.map((r) => ({ id: `r-${r.id}`, group: 'Tailor page for', label: r.label, Icon: SlidersHorizontal, run: () => { setLens(r.id); go('work')(); } })),
+      ...resumes.map((r) => ({ id: `cv-${r.id}`, group: 'Download resume', label: `${r.title} resume`, hint: r.bestFor, Icon: Download, keywords: 'cv pdf resume', run: () => downloadFile(r.file) })),
       { id: 'theme', group: 'Actions', label: 'Toggle dark / light mode', Icon: Moon, run: actions.toggleTheme },
       { id: 'email', group: 'Actions', label: 'Copy email address', hint: profile.email, Icon: Copy, run: () => navigator.clipboard?.writeText(profile.email).then(() => actions.notify('Email copied')) },
     ];
@@ -26,7 +36,7 @@ const CommandPalette = ({ open, onClose, actions }) => {
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return commands.filter((c) => c.group !== 'Live preview');
+    if (!q) return commands.filter((c) => c.group !== 'Live preview' && c.group !== 'Download resume');
     return commands.filter((c) => [c.label, c.hint, c.keywords, c.group].join(' ').toLowerCase().includes(q));
   }, [commands, query]);
 

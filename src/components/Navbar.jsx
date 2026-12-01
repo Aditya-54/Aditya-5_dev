@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { Command, Menu, Moon, Sun, X } from 'lucide-react';
+import { Command, Download, Menu, Moon, Sun, X } from 'lucide-react';
+import { resumeForLens } from '../data/content';
+import { useLens } from '../lib/lens';
 
 export const sections = [
   { id: 'live', label: 'Live' },
@@ -7,6 +9,7 @@ export const sections = [
   { id: 'experience', label: 'Experience' },
   { id: 'skills', label: 'Skills' },
   { id: 'github', label: 'GitHub' },
+  { id: 'resume', label: 'Resume' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -14,6 +17,8 @@ const Navbar = ({ dark, actions }) => {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState('');
   const [open, setOpen] = useState(false);
+  const { lens } = useLens();
+  const resume = resumeForLens(lens);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -75,6 +80,14 @@ const Navbar = ({ dark, actions }) => {
             <Command size={13} /> Search
             <kbd className="font-mono text-[10px] rounded border border-gray-300 dark:border-white/15 px-1">{isMac ? '⌘K' : 'Ctrl K'}</kbd>
           </button>
+          <a
+            href={resume.file}
+            download
+            className="inline-flex items-center gap-1.5 rounded-full bg-black text-white dark:bg-white dark:text-black px-3.5 py-1.5 text-xs font-semibold hover:opacity-85 transition-opacity"
+            title={`Download the ${resume.title} resume (PDF)`}
+          >
+            <Download size={13} /> Resume
+          </a>
           <button
             onClick={actions.toggleTheme}
             className="grid place-items-center w-9 h-9 rounded-full border border-gray-300 dark:border-white/15 hover:bg-black/5 dark:hover:bg-white/10 transition-colors"

@@ -68,7 +68,7 @@ const Experience = ({ actions }) => {
           <h3 className="mt-1 text-2xl font-bold tracking-tight flex items-center gap-2">
             <GraduationCap size={22} /> {profile.education.degree}
           </h3>
-          <p className="text-gray-500">{profile.education.school} · CGPA <span className="font-semibold text-black dark:text-white">{profile.education.cgpa}/10</span></p>
+          <p className="text-gray-500">{profile.education.school}</p>
         </li>
       </ol>
     </section>
