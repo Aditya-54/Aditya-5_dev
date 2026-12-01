@@ -1,65 +1,44 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-
-const skillCategories = [
-  {
-    title: 'Languages',
-    skills: ['Python', 'C++', 'JavaScript', 'SQL', 'C']
-  },
-  {
-    title: 'Frameworks',
-    skills: ['React', 'Node.js', 'Express', 'FastAPI', 'Flask', 'Socket.io']
-  },
-  {
-    title: 'AI / ML',
-    skills: ['PyTorch', 'OpenCV', 'NumPy', 'YOLOv8', 'LLaMA']
-  },
-  {
-    title: 'Eng / DBs',
-    skills: ['Redis', 'PostgreSQL', 'MongoDB', 'MySQL', 'Docker']
-  }
-];
+import { roles, skillGroups } from '../data/content';
+import { useLens } from '../lib/lens';
+import SectionHeading from './SectionHeading';
 
 const Skills = () => {
+  const { lens } = useLens();
+  const role = roles.find((r) => r.id === lens);
+  // Relevant groups first, everything else stays visible but quieter.
+  const groups = [...skillGroups].sort(
+    (a, b) => Number(lens !== 'all' && b.roles.includes(lens)) - Number(lens !== 'all' && a.roles.includes(lens)),
+  );
+
   return (
-    <section id="skills" className="section-padding border-y border-box">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.5 }}
-      >
-        <h2 className="heading-giant">
-          <span className="heading-white-part">Tech</span> <span className="heading-gray-part">Stack</span>
-        </h2>
-        
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-16 mt-20">
-          {skillCategories.map((category, idx) => (
-            <motion.div 
-              key={idx}
-              className=""
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: idx * 0.1 }}
+    <section id="skills" className="section-padding">
+      <SectionHeading eyebrow={lens === 'all' ? 'Toolbox' : `Highlighted for ${role.label}`} white="Tech" gray="stack" />
+      <motion.div layout className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {groups.map((g) => {
+          const on = lens === 'all' || g.roles.includes(lens);
+          return (
+            <motion.div
+              layout
+              key={g.title}
+              transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+              className={`card p-5 transition-opacity duration-300 ${on ? '' : 'opacity-35'}`}
             >
-              <h3 className="text-xl font-black uppercase text-fg-light dark:text-fg-dark mb-6 tracking-tighter border-b-2 border-black dark:border-white pb-2 inline-block">
-                {category.title}
+              <h3 className="text-sm font-bold uppercase tracking-[0.15em] mb-4 flex items-center gap-2">
+                {on && lens !== 'all' && <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />}
+                {g.title}
               </h3>
-              <ul className="space-y-4">
-                {category.skills.map((skill, sIdx) => (
-                  <li 
-                    key={sIdx}
-                    className="text-muted-light dark:text-muted-dark text-lg font-medium tracking-wide flex items-center gap-3"
-                  >
-                    <span className="w-1.5 h-1.5 bg-black dark:bg-white rounded-full opacity-50"></span>
-                    {skill}
-                  </li>
+              <div className="flex flex-wrap gap-1.5">
+                {g.items.map((s) => (
+                  <span key={s} className="rounded-lg bg-gray-100 dark:bg-white/[0.06] px-2.5 py-1.5 text-sm font-medium">
+                    {s}
+                  </span>
                 ))}
-              </ul>
+              </div>
             </motion.div>
-          ))}
-        </div>
+          );
+        })}
       </motion.div>
     </section>
   );

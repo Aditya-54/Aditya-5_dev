@@ -5,53 +5,83 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 80px;
   }
-  
   body {
-    @apply antialiased transition-colors duration-300;
+    @apply antialiased bg-bg-light dark:bg-bg-dark;
   }
-
   ::selection {
     @apply bg-black text-white dark:bg-white dark:text-black;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-black dark:outline-white;
   }
 }
 
 @layer components {
   .section-padding {
-    @apply py-24 px-6 md:px-12 lg:px-24 max-w-[1400px] mx-auto;
+    @apply py-20 md:py-28 px-4 sm:px-6 md:px-12 lg:px-24 max-w-[1400px] mx-auto;
   }
-  
-  /* Gigantic two-tone text style for sections (e.g. "My Projects") */
   .heading-giant {
-    @apply text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter mb-12;
+    @apply text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter leading-[0.95];
   }
-  
   .heading-white-part {
     @apply text-black dark:text-white;
   }
-  
   .heading-gray-part {
     @apply text-muted-light dark:text-muted-dark;
   }
-
+  .eyebrow {
+    @apply text-[11px] font-bold uppercase tracking-[0.3em] text-muted-light dark:text-muted-dark;
+  }
   .border-box {
-    @apply border border-gray-200 dark:border-gray-800 transition-colors;
+    @apply border border-gray-200 dark:border-white/10 transition-colors;
+  }
+  .card {
+    @apply min-w-0 rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-[#0b0b0b] transition-colors;
+  }
+  .chip {
+    @apply inline-flex items-center rounded-full border border-gray-200 dark:border-white/10 px-2.5 py-1 text-[11px] font-medium text-gray-600 dark:text-gray-400 whitespace-nowrap;
+  }
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-all active:scale-[0.97];
+  }
+  .btn-primary {
+    @apply btn bg-black text-white dark:bg-white dark:text-black hover:opacity-85;
+  }
+  .btn-ghost {
+    @apply btn border border-gray-300 dark:border-white/15 hover:bg-black/5 dark:hover:bg-white/10;
+  }
+  .live-dot {
+    @apply relative inline-flex h-2 w-2 rounded-full bg-emerald-500;
+  }
+  .live-dot::after {
+    content: '';
+    @apply absolute inset-0 rounded-full bg-emerald-500 animate-ping opacity-60;
   }
 }
 
-/* Custom scrollbar for webkit */
-::-webkit-scrollbar {
-  width: 8px;
+/* Subtle film grain that gives the flat monochrome some texture */
+.noise {
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-::-webkit-scrollbar-track {
-  @apply bg-transparent;
+/* Hover-to-scroll screenshots inside browser mockups */
+.scroll-shot {
+  transition: transform 6s cubic-bezier(0.45, 0, 0.55, 1);
+}
+.group:hover .scroll-shot.is-tall,
+.group:focus-within .scroll-shot.is-tall {
+  transform: translateY(calc(-100% + var(--frame-h, 260px)));
 }
 
-::-webkit-scrollbar-thumb {
-  @apply bg-gray-300 dark:bg-gray-800 rounded-full;
-}
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { @apply bg-gray-300 dark:bg-gray-800 rounded-full; }
 
-::-webkit-scrollbar-thumb:hover {
-  @apply bg-gray-400 dark:bg-gray-600;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .scroll-shot { transition: none; }
+  .live-dot::after { animation: none; }
 }

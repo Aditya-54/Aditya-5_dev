@@ -77,15 +77,15 @@ const Playground = () => {
   };
 
   return (
-    <section id="playground" className="section-padding">
+    <section id="lab" className="section-padding">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-100px" }}
         transition={{ duration: 0.5 }}
       >
-        <h2 className="heading-giant">
-          <span className="heading-white-part">Audio</span> <span className="heading-gray-part">Playground</span>
+        <h2 className="heading-giant mb-8">
+          <span className="heading-white-part">Signal</span> <span className="heading-gray-part">Lab</span>
         </h2>
         <p className="text-xl md:text-2xl text-muted-light dark:text-muted-dark mb-12 max-w-2xl font-light">
           An interactive Fourier Transform synthesizer. Manipulate component sine waves to form complex waveforms.

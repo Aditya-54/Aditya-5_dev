@@ -1,47 +1,62 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { ArrowUpRight, Copy, Github, Linkedin, Mail, Twitter } from 'lucide-react';
+import { profile } from '../data/content';
 
-const Contact = () => {
+const Contact = ({ actions }) => {
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      actions.notify('Email copied');
+    } catch {
+      actions.notify(profile.email);
+    }
+  };
+
+  const links = [
+    { label: 'LinkedIn', value: 'Aditya Sharma', href: profile.linkedin, Icon: Linkedin },
+    { label: 'GitHub', value: profile.githubUser, href: profile.github, Icon: Github },
+    { label: 'X / Twitter', value: profile.xHandle, href: profile.x, Icon: Twitter },
+  ];
+
   return (
     <section id="contact" className="section-padding">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
+        viewport={{ once: true }}
         transition={{ duration: 0.5 }}
+        className="rounded-3xl bg-black text-white dark:bg-white dark:text-black p-8 sm:p-12 md:p-16 overflow-hidden relative"
       >
-        <div className="flex flex-col lg:flex-row justify-between gap-16 border-t border-b border-box py-16 lg:py-24">
-          
-          <div className="flex-1">
-            <h2 className="text-6xl md:text-[6rem] font-black tracking-tighter leading-none mb-8 text-fg-light dark:text-fg-dark">
-              Let's<br/>Connect.
-            </h2>
-            <p className="text-xl md:text-2xl font-light text-muted-light dark:text-muted-dark max-w-xl">
-              Open to discussions on systems design, machine learning architectures, and serious engineering challenges.
-            </p>
-          </div>
+        <p className="text-[11px] font-bold uppercase tracking-[0.3em] opacity-60 mb-6">Contact</p>
+        <h2 className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter leading-[0.95]">
+          Let’s build<br /><span className="opacity-40">something.</span>
+        </h2>
+        <p className="mt-6 max-w-xl text-lg opacity-70">
+          Hiring for backend, full-stack or AI roles, or have a hard problem? My inbox is open.
+        </p>
 
-          <div className="flex-1 w-full max-w-xl flex flex-col justify-center space-y-12">
-            <div>
-              <h3 className="text-xs uppercase font-bold tracking-[0.2em] text-muted-light dark:text-muted-dark mb-4">Email</h3>
-              <a href="mailto:adityasharma3921@gmail.com" className="text-xl md:text-3xl font-black text-fg-light dark:text-fg-dark hover:opacity-70 transition-opacity">
-                adityasharma3921@gmail.com
-              </a>
-            </div>
-            <div>
-              <h3 className="text-xs uppercase font-bold tracking-[0.2em] text-muted-light dark:text-muted-dark mb-4">X (Twitter)</h3>
-              <a href="https://x.com/AdityaBuilds_Z" target="_blank" rel="noreferrer" className="text-2xl md:text-3xl font-black text-fg-light dark:text-fg-dark hover:opacity-70 transition-opacity">
-                @AdityaBuilds_Z
-              </a>
-            </div>
-            <div>
-              <h3 className="text-xs uppercase font-bold tracking-[0.2em] text-muted-light dark:text-muted-dark mb-4">LinkedIn</h3>
-              <a href="https://www.linkedin.com/in/aditya-sharma-b14b5b28a" target="_blank" rel="noreferrer" className="text-2xl md:text-3xl font-black text-fg-light dark:text-fg-dark hover:opacity-70 transition-opacity">
-                Aditya Sharma
-              </a>
-            </div>
-          </div>
+        <div className="mt-10 flex flex-wrap gap-3">
+          <a href={`mailto:${profile.email}`} className="btn bg-white text-black dark:bg-black dark:text-white hover:opacity-85">
+            <Mail size={16} /> {profile.email}
+          </a>
+          <button onClick={copy} className="btn border border-white/25 dark:border-black/25 hover:bg-white/10 dark:hover:bg-black/10">
+            <Copy size={16} /> Copy email
+          </button>
+        </div>
 
+        <div className="mt-12 grid sm:grid-cols-3 gap-3">
+          {links.map(({ label, value, href, Icon }) => (
+            <a key={label} href={href} target="_blank" rel="noreferrer"
+               className="group flex items-center gap-3 rounded-2xl border border-white/15 dark:border-black/15 p-4 hover:bg-white/10 dark:hover:bg-black/5 transition-colors">
+              <Icon size={20} />
+              <div className="min-w-0">
+                <div className="text-xs opacity-60">{label}</div>
+                <div className="font-semibold truncate">{value}</div>
+              </div>
+              <ArrowUpRight size={16} className="ml-auto opacity-50 group-hover:opacity-100 transition-opacity" />
+            </a>
+          ))}
         </div>
       </motion.div>
     </section>

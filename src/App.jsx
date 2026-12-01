@@ -1,67 +1,90 @@
-import React, { useState, useEffect } from 'react';
-import { Moon, Sun } from 'lucide-react';
+import React, { useCallback, useEffect, useState } from 'react';
+import { LensProvider } from './lib/lens';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import Playground from './components/Playground';
-import About from './components/About';
-import Skills from './components/Skills';
+import LiveShowcase from './components/LiveShowcase';
 import Projects from './components/Projects';
-import Achievements from './components/Achievements';
+import Experience from './components/Experience';
+import Skills from './components/Skills';
+import Playground from './components/Playground';
+import GitHubActivity from './components/GitHubActivity';
+import MoreWork from './components/MoreWork';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import PreviewModal from './components/PreviewModal';
+import ProjectModal from './components/ProjectModal';
+import CommandPalette from './components/CommandPalette';
+import Toast from './components/Toast';
+
+function initialDark() {
+  try {
+    const saved = localStorage.getItem('theme');
+    if (saved) return saved === 'dark';
+  } catch { /* storage blocked */ }
+  return true; // dark is the site's signature look
+}
 
 function App() {
-  const [darkMode, setDarkMode] = useState(true);
+  const [dark, setDark] = useState(initialDark);
+  const [preview, setPreview] = useState(null);   // { title, url }
+  const [project, setProject] = useState(null);   // project object
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [toast, setToast] = useState('');
 
   useEffect(() => {
-    const savedTheme = localStorage.getItem('theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    
-    if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
-      setDarkMode(true);
-      document.documentElement.classList.add('dark');
-    } else {
-      setDarkMode(false);
-      document.documentElement.classList.remove('dark');
-    }
+    document.documentElement.classList.toggle('dark', dark);
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch { /* ignore */ }
+  }, [dark]);
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setPaletteOpen((o) => !o);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  const toggleDarkMode = () => {
-    setDarkMode(!darkMode);
-    if (!darkMode) {
-      document.documentElement.classList.add('dark');
-      localStorage.setItem('theme', 'dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-      localStorage.setItem('theme', 'light');
-    }
+  const notify = useCallback((msg) => {
+    setToast(msg);
+    window.clearTimeout(notify.t);
+    notify.t = window.setTimeout(() => setToast(''), 2200);
+  }, []);
+
+  const actions = {
+    openPreview: (title, url) => setPreview({ title, url }),
+    openProject: setProject,
+    toggleTheme: () => setDark((d) => !d),
+    openPalette: () => setPaletteOpen(true),
+    notify,
   };
 
   return (
-    <div className="relative min-h-screen bg-bg-light dark:bg-bg-dark text-fg-light dark:text-fg-dark transition-colors duration-300 font-sans">
-      <Navbar />
-      
-      <main>
-        <Hero />
-        <Playground />
-        <About />
-        <Skills />
-        <Projects />
-        <Achievements />
-        <Contact />
-      </main>
-      
-      <Footer />
+    <LensProvider>
+      <div className="relative min-h-screen bg-bg-light dark:bg-bg-dark text-fg-light dark:text-fg-dark font-sans transition-colors duration-300">
+        <div className="noise pointer-events-none fixed inset-0 z-0" aria-hidden />
+        <Navbar dark={dark} actions={actions} />
+        <main className="relative z-10">
+          <Hero actions={actions} />
+          <LiveShowcase actions={actions} />
+          <Projects actions={actions} />
+          <Experience actions={actions} />
+          <Skills />
+          <GitHubActivity />
+          <Playground />
+          <MoreWork />
+          <Contact actions={actions} />
+        </main>
+        <Footer />
 
-      {/* Floating Theme Toggle */}
-      <button
-        onClick={toggleDarkMode}
-        className="fixed bottom-8 right-8 p-4 rounded-full bg-white dark:bg-white text-black shadow-2xl z-50 hover:scale-110 active:scale-95 transition-transform border border-gray-200 focus:outline-none flex items-center justify-center"
-        aria-label="Toggle Dark Mode"
-      >
-        {darkMode ? <Moon size={24} className="fill-black text-black" /> : <Moon size={24} />}
-      </button>
-    </div>
+        <PreviewModal preview={preview} onClose={() => setPreview(null)} />
+        <ProjectModal project={project} onClose={() => setProject(null)} actions={actions} />
+        <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} actions={actions} />
+        <Toast message={toast} />
+      </div>
+    </LensProvider>
   );
 }
 

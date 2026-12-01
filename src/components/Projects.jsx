@@ -1,88 +1,129 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useMemo, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowUpRight, Github, Search, X } from 'lucide-react';
+import { categoryMeta, projects, roles } from '../data/content';
+import { matchesLens, useLens } from '../lib/lens';
+import BrowserFrame from './BrowserFrame';
+import Cover from './Cover';
+import SectionHeading from './SectionHeading';
 
-const projects = [
-  {
-    title: 'LumenRTC',
-    category: 'Peer-to-Peer Video',
-    description: 'LumenRTC is a peer-to-peer video calling application that leverages local GPU hardware for real-time video enhancement. It utilizes a Python backend for media processing and a React frontend for the user interface.',
-    link: 'https://github.com/Aditya-54/Video-call-Stremo-LumenRTC'
-  },
-  {
-    title: 'YT-short-automation()',
-    category: 'AI Shorts Engine',
-    description: 'A production-ready system for generating and publishing short-form video content. Supports two workflows: turning long-form YouTube videos into vertical clips with AI-selected hooks, and generating full shorts from a topic using script generation, text-to-speech, and background templates.',
-    link: 'https://github.com/Aditya-54/yt-insta-short-video-automation'
-  },
-  {
-    title: 'MangaScribe',
-    category: 'SOTA Context-Aware Pipeline',
-    description: 'A high-performance computer vision and AI translation pipeline for high-quality manga and manhwa scanlation. Incorporates YOLOv8 object detection, advanced OCR, LaMa neural inpainting, and Lingo.dev context-aware AI translation.',
-    link: 'https://github.com/Aditya-54/Manga-Manhwa-Scripte-page-Translation'
-  },
-  {
-    title: 'LexiSwap AI',
-    category: 'Groq/Llama 3 Extension',
-    description: 'LexiSwap AI is a Chrome Extension that performs context-aware lexical simplification for scientific and academic text. It uses a FastAPI backend powered by Groq (Llama 3) to provide accurate simplifications.',
-    link: 'https://github.com/Aditya-54/Lexi-Swap'
-  }
-];
-
-const Projects = () => {
+const ProjectCard = ({ project, actions, big }) => {
+  const meta = categoryMeta[project.category];
   return (
-    <section id="projects" className="section-padding bg-[#fafafa] dark:bg-[#080808] border-y border-box">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.5 }}
-      >
-        <h2 className="heading-giant">
-          <span className="heading-white-part">My</span> <span className="heading-gray-part">Projects</span>
-        </h2>
-        
-        <div className="flex items-center gap-4 mb-16 border-b border-box pb-4">
-          <span className="text-xs uppercase font-bold tracking-[0.3em] text-muted-light dark:text-muted-dark">
-            Selected Works
-          </span>
-        </div>
+    <motion.article
+      layout
+      initial={{ opacity: 0, scale: 0.97 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={{ opacity: 0, scale: 0.97 }}
+      transition={{ duration: 0.25 }}
+      className={`group card p-3 min-w-0 flex flex-col hover:-translate-y-1 hover:shadow-[0_24px_60px_-30px_rgba(0,0,0,0.45)] transition-[transform,box-shadow] duration-300 ${big ? 'md:col-span-2' : ''}`}
+    >
+      <button onClick={() => actions.openProject(project)} className="block text-left" aria-label={`Open ${project.title} case study`}>
+        {project.shot ? (
+          <BrowserFrame url={project.live} height={big ? 280 : 200}>
+            <img src={project.shot} alt={`${project.title} screenshot`} loading="lazy"
+                 className={`scroll-shot w-full object-cover object-top ${project.tallShot ? 'is-tall' : 'h-full'}`} />
+          </BrowserFrame>
+        ) : (
+          <Cover project={project} height={big ? 312 : 232} />
+        )}
+      </button>
 
-        <div className="grid lg:grid-cols-2 gap-10">
-          {projects.map((project, idx) => (
-            <motion.a 
-              href={project.link}
-              target="_blank"
-              rel="noreferrer"
-              key={idx}
-              className="group block"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.1 }}
+      <div className="px-2 pt-4 pb-1 flex-1 flex flex-col">
+        <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.15em] text-gray-500">
+          <span className="w-1.5 h-1.5 rounded-full" style={{ background: `hsl(${meta.hue} 80% 55%)` }} />
+          {meta.label}
+          {project.live && <span className="ml-auto inline-flex items-center gap-1.5 normal-case tracking-normal text-emerald-600 dark:text-emerald-400"><span className="live-dot" /> Live</span>}
+        </div>
+        <button onClick={() => actions.openProject(project)} className="text-left mt-2">
+          <h3 className={`${big ? 'text-2xl' : 'text-xl'} font-bold tracking-tight group-hover:underline underline-offset-4 decoration-2`}>{project.title}</h3>
+          <p className="text-sm text-gray-500">{project.subtitle}</p>
+        </button>
+        <p className={`mt-3 text-sm text-gray-600 dark:text-gray-400 ${big ? '' : 'line-clamp-3'}`}>{project.summary}</p>
+        <div className="mt-4 flex flex-wrap gap-1.5">
+          {project.tech.slice(0, big ? 8 : 4).map((t) => <span key={t} className="chip">{t}</span>)}
+          {!big && project.tech.length > 4 && <span className="chip">+{project.tech.length - 4}</span>}
+        </div>
+        <div className="mt-auto pt-5 flex items-center gap-2">
+          <button onClick={() => actions.openProject(project)} className="text-sm font-semibold hover:opacity-70">Read case study →</button>
+          <div className="ml-auto flex gap-1">
+            <a href={project.repo} target="_blank" rel="noreferrer" className="grid place-items-center w-8 h-8 rounded-full hover:bg-black/5 dark:hover:bg-white/10" aria-label={`${project.title} on GitHub`}>
+              <Github size={16} />
+            </a>
+            {project.live && (
+              <a href={project.live} target="_blank" rel="noreferrer" className="grid place-items-center w-8 h-8 rounded-full hover:bg-black/5 dark:hover:bg-white/10" aria-label={`Open ${project.title} live site`}>
+                <ArrowUpRight size={16} />
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    </motion.article>
+  );
+};
+
+const Projects = ({ actions }) => {
+  const { lens, setLens } = useLens();
+  const [query, setQuery] = useState('');
+  const role = roles.find((r) => r.id === lens);
+
+  const visible = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return projects
+      .filter((p) => matchesLens(p.roles, lens))
+      .filter((p) => !q || [p.title, p.subtitle, p.summary, ...p.tech].join(' ').toLowerCase().includes(q))
+      .sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
+  }, [lens, query]);
+
+  return (
+    <section id="work" className="section-padding">
+      <SectionHeading eyebrow={lens === 'all' ? 'Selected work' : `Filtered for ${role.label}`} white="My" gray="Projects">
+        {visible.length} projects{lens !== 'all' ? ` relevant to ${role.label}` : ''}. Click any card for the full case study.
+      </SectionHeading>
+
+      <div className="flex flex-col sm:flex-row gap-3 sm:items-center mb-8">
+        <label className="relative flex-1 max-w-md">
+          <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
+          <input
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search by name or tech: Spring, YOLO, Redis…"
+            className="w-full rounded-full border border-gray-300 dark:border-white/15 bg-transparent pl-10 pr-10 py-2.5 text-sm placeholder:text-gray-400 focus:outline-none focus:border-black dark:focus:border-white"
+          />
+          {query && (
+            <button onClick={() => setQuery('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-black dark:hover:text-white" aria-label="Clear search">
+              <X size={16} />
+            </button>
+          )}
+        </label>
+        <div className="flex gap-1.5 overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
+          {roles.map((r) => (
+            <button
+              key={r.id}
+              onClick={() => setLens(r.id)}
+              className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
+                lens === r.id ? 'bg-black text-white dark:bg-white dark:text-black' : 'text-gray-500 hover:text-black dark:hover:text-white'
+              }`}
             >
-              <div className="h-[400px] bg-gray-200 dark:bg-[#111] overflow-hidden mb-6 flex items-center justify-center p-8 transition-colors group-hover:bg-black group-hover:dark:bg-white group-hover:text-white group-hover:dark:text-black">
-                <h3 className="text-4xl md:text-5xl font-black text-center uppercase tracking-tighter leading-tight transition-transform group-hover:scale-105">
-                  {project.title}
-                </h3>
-              </div>
-              
-              <div className="flex justify-between items-start gap-4">
-                <div>
-                  <h4 className="text-xl font-bold mb-2 text-fg-light dark:text-fg-dark">
-                    {project.title}
-                  </h4>
-                  <p className="text-muted-light dark:text-muted-dark max-w-md line-clamp-3">
-                    {project.description}
-                  </p>
-                </div>
-                <div className="text-xs uppercase font-bold tracking-widest text-muted-light dark:text-muted-dark whitespace-nowrap pt-1">
-                  {project.category}
-                </div>
-              </div>
-            </motion.a>
+              {r.label}
+            </button>
           ))}
         </div>
+      </div>
+
+      <motion.div layout className="grid md:grid-cols-2 xl:grid-cols-3 grid-flow-row-dense gap-6">
+        <AnimatePresence mode="popLayout">
+          {visible.map((p, i) => (
+            <ProjectCard key={p.id} project={p} actions={actions} big={p.featured && i < 2 && !query} />
+          ))}
+        </AnimatePresence>
       </motion.div>
+
+      {visible.length === 0 && (
+        <p className="text-center text-gray-500 py-16">
+          Nothing matches “{query}”. <button onClick={() => setQuery('')} className="underline">Clear search</button>
+        </p>
+      )}
     </section>
   );
 };
