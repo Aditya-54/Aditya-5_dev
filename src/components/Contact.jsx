@@ -33,7 +33,7 @@ const Contact = ({ actions }) => {
           Let’s build<br /><span className="opacity-40">something.</span>
         </h2>
         <p className="mt-6 max-w-xl text-lg opacity-70">
-          Hiring for backend, full-stack or AI roles, or have a hard problem? My inbox is open.
+          Final-year CS student open to internships &amp; full-time AI, backend, and full-stack roles. My inbox is open.
         </p>
 
         <div className="mt-10 flex flex-wrap gap-3">

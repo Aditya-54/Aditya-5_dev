@@ -1,13 +1,12 @@
 import React from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowDown, Download, Github, Link2, Linkedin, MapPin } from 'lucide-react';
-import { profile, resumeForLens, roles, stats } from '../data/content';
+import { ArrowDown, ArrowUpRight, Github, Link2, Linkedin, MapPin } from 'lucide-react';
+import { profile, roles, stats } from '../data/content';
 import { useLens } from '../lib/lens';
 
 const Hero = ({ actions }) => {
   const { lens, setLens } = useLens();
   const current = roles.find((r) => r.id === lens);
-  const resume = resumeForLens(lens);
 
   const shareView = async () => {
     try {
@@ -26,11 +25,11 @@ const Hero = ({ actions }) => {
       <div className="relative max-w-[1400px] mx-auto px-4 sm:px-6 md:px-12 lg:px-24">
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-8">
-            <span className="inline-flex items-center gap-2 rounded-full border border-gray-300 dark:border-white/15 px-3 py-1 text-xs font-medium">
-              <span className="live-dot" /> Open to opportunities
+            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 px-3 py-1 text-xs font-medium">
+              <span className="live-dot" /> Open for internships &amp; full-time roles
             </span>
-            <span className="inline-flex items-center gap-1.5 text-xs text-muted-light dark:text-gray-500">
-              <MapPin size={13} /> {profile.location} · B.Tech CSE ’27
+            <span className="inline-flex items-center gap-1.5 text-xs text-muted-light dark:text-gray-400">
+              <MapPin size={13} /> {profile.location} · Final-Year CS Student
             </span>
           </div>
 
@@ -100,14 +99,14 @@ const Hero = ({ actions }) => {
           <a href="#work" className="btn-primary">
             See the work <ArrowDown size={16} />
           </a>
-          <a href={resume.file} download className="btn-ghost">
-            <Download size={16} /> {lens === 'all' ? 'Download resume' : `${resume.title} resume`}
-          </a>
           <a href={profile.github} target="_blank" rel="noreferrer" className="btn-ghost">
             <Github size={16} /> GitHub
           </a>
           <a href={profile.linkedin} target="_blank" rel="noreferrer" className="btn-ghost">
             <Linkedin size={16} /> LinkedIn
+          </a>
+          <a href="#contact" className="btn-ghost">
+            Get in touch <ArrowUpRight size={16} />
           </a>
         </motion.div>
 

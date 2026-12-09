@@ -9,7 +9,6 @@ import Skills from './components/Skills';
 import Playground from './components/Playground';
 import GitHubActivity from './components/GitHubActivity';
 import MoreWork from './components/MoreWork';
-import Resume from './components/Resume';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import PreviewModal from './components/PreviewModal';
@@ -76,7 +75,6 @@ function App() {
           <GitHubActivity />
           <Playground />
           <MoreWork />
-          <Resume />
           <Contact actions={actions} />
         </main>
         <Footer />

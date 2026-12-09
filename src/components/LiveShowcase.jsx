@@ -15,8 +15,8 @@ const liveItems = [
     repo: p.repo, roles: p.roles, tech: p.tech.slice(0, 4), project: p,
   })),
   {
-    key: 'retention', title: 'Retention Marketers', subtitle: 'My customer-reactivation business', url: retention.link,
-    shot: retention.shot, tall: true, roles: ['product', 'fullstack'], tech: ['Meta Cloud API', 'WhatsApp', 'Web'],
+    key: 'retention', title: 'Retention Marketers', subtitle: 'Customer-reactivation SaaS & WhatsApp workflows', url: retention.link,
+    shot: retention.shot, tall: true, roles: ['fullstack', 'ai'], tech: ['Meta Cloud API', 'WhatsApp', 'Full-Stack Web'],
   },
 ];
 
@@ -31,7 +31,7 @@ const LiveShowcase = ({ actions }) => {
         Not just repos: these are deployed. Hover a window to scroll the page, or open an interactive preview without leaving this site.
       </SectionHeading>
 
-      <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
+      <div className="grid md:grid-cols-2 gap-6">
         {items.map((item, i) => {
           const relevant = matchesLens(item.roles, lens);
           return (
@@ -49,7 +49,7 @@ const LiveShowcase = ({ actions }) => {
                 className="block w-full text-left"
                 aria-label={`Open live preview of ${item.title}`}
               >
-                <BrowserFrame url={item.url} height={250}>
+                <BrowserFrame url={item.url} height={270}>
                   <img
                     src={item.shot}
                     alt={`${item.title} homepage`}

@@ -13,24 +13,22 @@ export const profile = {
   x: 'https://x.com/AdityaBuilds_Z',
   xHandle: '@AdityaBuilds_Z',
   education: {
-    school: 'Bennett University, Noida',
-    degree: 'B.Tech, Computer Science & Engineering',
-    period: 'Aug 2023 – May 2027',
+    school: 'Open for Internships & Full-Time Software Engineering Roles',
+    degree: 'Final-Year Computer Science Undergraduate',
+    period: 'Final Year · Available for Intern & FT',
   },
 };
 
 // The "role lens": recruiters pick what they're hiring for and the whole page re-focuses.
 export const roles = [
-  { id: 'all', label: 'Everything', tagline: 'Software engineer who ships backends, products and AI systems.' },
-  { id: 'backend', label: 'Backend', tagline: 'Backend engineer across Java, Python and Node: clean APIs, real-time systems, and services that do not fall over.' },
-  { id: 'fullstack', label: 'Full-Stack', tagline: 'Full-stack developer shipping deployed MERN, Next.js and real-time apps.' },
-  { id: 'ai', label: 'GenAI & ML', tagline: 'AI engineer building RAG, agents, speech and computer-vision pipelines, plus published NLP research.' },
-  { id: 'data', label: 'Data Science', tagline: 'Data scientist working across forecasting, statistics and model evaluation.' },
-  { id: 'product', label: 'Product & Business', tagline: 'Builder who turns fuzzy business problems into live, revenue-generating products.' },
+  { id: 'all', label: 'Everything', tagline: 'Software engineer building AI systems, resilient backends, and full-stack products.' },
+  { id: 'backend', label: 'Backend', tagline: 'Backend engineer across Python (Django, DRF, FastAPI, Flask), Java (Spring Boot), and Node.js: clean APIs, PostgreSQL, Redis, and real-time systems.' },
+  { id: 'fullstack', label: 'Full-Stack', tagline: 'Full-stack engineer shipping production React 19, TypeScript, Next.js, Django, and MERN applications with CI/CD.' },
+  { id: 'ai', label: 'AI & GenAI', tagline: 'AI engineer building Agentic RAG, streaming voice pipelines, MCP/LangGraph workflows, and computer vision, plus published NLP research.' },
 ];
 
 export const stats = [
-  { value: '5', label: 'Live deployments', note: 'Running in production' },
+  { value: '4', label: 'Live deployments', note: 'Running in production' },
   { value: '1700+', label: 'LeetCode', note: '400+ problems · top 10%' },
   { value: '3★', label: 'CodeChef', note: 'Max 1600+' },
   { value: '500+', label: 'GitHub contributions', note: 'Across 40+ repos' },
@@ -87,7 +85,7 @@ export const projects = [
     subtitle: 'Cross-platform content intelligence',
     year: 2026,
     category: 'backend',
-    roles: ['backend', 'ai', 'data'],
+    roles: ['backend', 'ai'],
     repo: 'https://github.com/Aditya-54/creator_os',
     tech: ['Java', 'Spring Boot', 'Spring AI', 'PostgreSQL', 'Flyway', 'React', 'Recharts', 'Docker'],
     metric: { value: 'MCP', label: 'grounded AI analyst' },
@@ -122,7 +120,7 @@ export const projects = [
     subtitle: 'Razorpay AI Buildathon 2026',
     year: 2026,
     category: 'product',
-    roles: ['backend', 'ai', 'product'],
+    roles: ['backend', 'ai', 'fullstack'],
     repo: 'https://github.com/Aditya-54/adaptive-payment-journey-engines',
     tech: ['TypeScript', 'Node.js', 'Python', 'Microservices', 'Event sourcing', 'LLM'],
     metric: { value: '10', label: 'microservices' },
@@ -153,22 +151,22 @@ export const projects = [
   {
     id: 'lumenrtc',
     title: 'LumenRTC',
-    subtitle: 'Adaptive real-time video calling',
-    year: 2025,
+    subtitle: 'Adaptive real-time video chat',
+    year: 2026,
     category: 'fullstack',
     roles: ['backend', 'fullstack'],
     featured: true,
-    live: 'https://video-call-stremo-lumenrtc-1.onrender.com/',
+    live: 'https://video-call-stremo-lumen-rtc.vercel.app/',
     shot: shot('lumenrtc'),
     repo: 'https://github.com/Aditya-54/Video-call-Stremo-LumenRTC',
-    tech: ['WebRTC', 'Django Channels', 'DRF', 'Redis', 'PostgreSQL', 'React', 'PyTorch'],
-    metric: { value: 'GPU', label: 'real-time upscaling' },
-    summary: 'Browser-native P2P video calling with an adaptive quality engine and local-GPU AI video enhancement.',
+    tech: ['Django Channels', 'DRF', 'PostgreSQL (Supabase)', 'Redis Lua', 'WebRTC', 'Metered TURN', 'React 19', 'TypeScript', 'Docker', 'GitHub Actions'],
+    metric: { value: '500', label: 'users · 100% matched' },
+    summary: 'One-click P2P random & room video chat re-architected from a single-node prototype onto Django Channels, Redis Lua matchmaking, Supabase Postgres, Metered TURN, and a TypeScript Adaptive QoE Engine.',
     bullets: [
-      'Private rooms, real-time signaling and random 1:1 matchmaking over REST + WebSocket APIs.',
-      'QoE adaptation engine with hysteresis policies over WebRTC telemetry (RTT, jitter, packet loss, FPS) to scale bitrate and resolution on bad networks.',
-      'Redis-backed presence, matchmaking, rate limiting and ephemeral sessions.',
-      'PyTorch + OpenCV upscaling on NVIDIA GPUs, a live telemetry dashboard and GitHub Actions CI/CD to Render.',
+      'Stateless Django + DRF + Django Channels (ASGI) control plane with React 19 + TypeScript UI (Vercel + Render + Docker), backed by 3 GitHub Actions CI/CD workflows (ruff, black, pytest, vitest, tsc, Docker builds).',
+      'Atomic Redis Lua 1:1 matchmaking (skipping recent/blocked peers) + Supabase PostgreSQL connection pooling & tuned Channels capacity, achieving 100% match completion across 500 concurrent users (2.3s p50 match time).',
+      'Cached Metered Open Relay TURN credentials for CGNAT/mobile traversal, reverse-proxy-safe WebSocket 44xx close codes, perfect-negotiation glare tie-breaking, and report/block/blur safety controls.',
+      'Client-side TypeScript QoE Engine polling RTCPeerConnection.getStats() with EWMA smoothing and asymmetric hysteresis (2s degrade / 5s recover hold across 360p–720p) while protecting audio.',
     ],
   },
   {
@@ -211,36 +209,15 @@ export const projects = [
     ],
   },
   {
-    id: 'edumedha',
-    title: 'Edumedha',
-    subtitle: 'Client project · social-impact marketplace',
-    year: 2024,
-    category: 'fullstack',
-    roles: ['fullstack', 'product'],
-    client: true,
-    live: 'https://edumedha-market-place.vercel.app/',
-    shot: shot('edumedha'),
-    tallShot: true,
-    repo: 'https://github.com/Aditya-54/Edumedha-market-place',
-    tech: ['Next.js', 'TypeScript', 'Vercel'],
-    metric: { value: '100%', label: 'proceeds to education' },
-    summary: 'Built for a client, Edumedha: a marketplace for handmade products where every purchase funds education and skill programmes for underprivileged youth.',
-    bullets: [
-      'Delivered for a real customer: turned their mission and requirements into a live storefront their buyers use.',
-      'Storefront, mission and contact pages plus an admin area so the client can manage their own listings.',
-      'Built with Next.js + TypeScript and deployed on Vercel.',
-    ],
-  },
-  {
     id: 'voxprep',
     title: 'VoxPrep AI',
     subtitle: 'Voice-interactive RAG study assistant',
     year: 2025,
     category: 'ai',
-    roles: ['ai', 'backend', 'data', 'product'],
+    roles: ['ai', 'backend', 'fullstack'],
     featured: true,
     repo: 'https://github.com/Aditya-54/VoxPrep-AI-genai-study-voice_assistant',
-    tech: ['FastAPI', 'ChromaDB', 'SQLite', 'Faster-Whisper', 'Edge-TTS', 'Groq', 'React'],
+    tech: ['FastAPI', 'Next.js 16', 'TypeScript', 'ChromaDB', 'SQLite', 'Faster-Whisper', 'Edge-TTS', 'Groq'],
     metric: { value: 'int8', label: 'streaming speech' },
     summary: 'Ingests your notes and quizzes you by voice, using an AI proctor that pushes back on vague answers.',
     bullets: [
@@ -256,7 +233,7 @@ export const projects = [
     subtitle: 'YouTube & Instagram automation',
     year: 2025,
     category: 'ai',
-    roles: ['ai', 'backend', 'product'],
+    roles: ['ai', 'backend'],
     repo: 'https://github.com/Aditya-54/yt-insta-short-video-automation',
     tech: ['Python', 'FastAPI', 'Whisper', 'FFmpeg', 'LLMs', 'TTS'],
     metric: { value: 'Hours → 0', label: 'manual editing' },
@@ -290,7 +267,7 @@ export const projects = [
     subtitle: 'Edge real-time fish detection',
     year: 2025,
     category: 'ai',
-    roles: ['ai', 'data'],
+    roles: ['ai', 'backend'],
     repo: 'https://github.com/Aditya-54/fish-detection-classification',
     tech: ['YOLOv8n', 'MobileNetV3', 'PyTorch', 'Android', 'Quantization'],
     metric: { value: '<100ms', label: 'on-device inference' },
@@ -306,7 +283,7 @@ export const projects = [
     subtitle: 'CNN-BiLSTM with attention',
     year: 2025,
     category: 'ai',
-    roles: ['ai', 'data'],
+    roles: ['ai', 'backend'],
     repo: 'https://github.com/Aditya-54/Raga-Audio-Deep-Learning',
     tech: ['PyTorch', 'Librosa', 'CNN-BiLSTM', 'Attention', 'ONNX'],
     metric: { value: '93.27%', label: 'test accuracy · 10 classes' },
@@ -323,7 +300,7 @@ export const projects = [
     subtitle: 'Match video analytics',
     year: 2025,
     category: 'ai',
-    roles: ['ai', 'data'],
+    roles: ['ai', 'backend'],
     repo: 'https://github.com/Aditya-54/Football_Yolov8_detection-Analyzer',
     tech: ['YOLOv8', 'K-means', 'Tracking', 'OpenCV'],
     metric: { value: '★5', label: 'on GitHub' },
@@ -340,7 +317,7 @@ export const projects = [
     subtitle: 'Real photo vs photo-of-a-screen',
     year: 2026,
     category: 'data',
-    roles: ['ai', 'data'],
+    roles: ['ai', 'backend'],
     repo: 'https://github.com/Aditya-54/Salescode_recapture_image_detection',
     tech: ['Image forensics', 'Scikit-learn', 'Gradient Boosting'],
     metric: { value: '128 KB', label: 'on-device model' },
@@ -351,46 +328,12 @@ export const projects = [
     ],
   },
   {
-    id: 'election',
-    title: 'U.S. Midterm Election Analysis',
-    subtitle: 'Time-series forecasting (team)',
-    year: 2025,
-    category: 'data',
-    roles: ['data'],
-    repo: 'https://github.com/pranshulgupta33940/USA-mid-term-elections-prediticions',
-    tech: ['ARIMA', 'SARIMAX', 'Regression', 'Pandas'],
-    metric: { value: '80+ yrs', label: 'of political data' },
-    summary: 'Predicts House seat changes from presidential approval and economic indicators (1942–2022).',
-    bullets: [
-      'Led research, data extraction, modelling and forecasting workstreams.',
-      'ADF tests, decomposition and ARIMA/SARIMAX models for trend projection.',
-      'Multivariate regression on GDP, inflation and approval; parsed 14 election cycles from raw HTML.',
-    ],
-  },
-  {
-    id: 'transvolt',
-    title: 'Demand Forecasting',
-    subtitle: '8-week SKU × store forecasts',
-    year: 2026,
-    category: 'data',
-    roles: ['data'],
-    repo: 'https://github.com/Aditya-54/Transvolt-Demand_forecasting',
-    tech: ['Random Forest', 'XGBoost', 'LightGBM', 'Feature engineering'],
-    metric: { value: '3.11', label: 'MAE (best model)' },
-    summary: 'End-to-end 8-week-ahead demand forecasting across SKU–supermarket pairs to cut stock-outs and excess inventory.',
-    bullets: [
-      'EDA and promotion-aware feature engineering.',
-      'Compared Random Forest, XGBoost, LightGBM and an ensemble; Random Forest won (MAE 3.11, R² 0.59).',
-      'Delivered business recommendations as an executive deck.',
-    ],
-  },
-  {
     id: 'finance-agent',
     title: 'Finance Collections Agent',
     subtitle: 'LangGraph invoice automation',
     year: 2026,
-    category: 'product',
-    roles: ['ai', 'product'],
+    category: 'ai',
+    roles: ['ai', 'backend'],
     repo: 'https://github.com/Aditya-54/finance-email-audit-automation',
     tech: ['LangGraph', 'LangChain', 'Groq', 'Pydantic', 'Streamlit', 'SQLite'],
     metric: { value: 'Audit', label: 'logged every action' },
@@ -406,15 +349,15 @@ export const projects = [
     title: 'LexiSwap AI',
     subtitle: 'Text-simplification Chrome extension',
     year: 2024,
-    category: 'ai',
-    roles: ['ai', 'fullstack'],
+    category: 'fullstack',
+    roles: ['fullstack', 'ai'],
     repo: 'https://github.com/Aditya-54/Lexi-Swap',
-    tech: ['JavaScript', 'FastAPI', 'LLaMA 3', 'Groq', 'Shadow DOM'],
+    tech: ['JavaScript (ES6+)', 'Chrome MV3', 'Shadow DOM', 'FastAPI', 'LLaMA 3', 'Groq'],
     metric: { value: '<100ms', label: 'simplification' },
-    summary: 'Simplifies complex academic text in place, right inside the page you are reading.',
+    summary: 'Simplifies complex academic text in place using modular JavaScript (MV3 DOM APIs + Shadow DOM) and a FastAPI + Groq LLaMA 3 backend.',
     bullets: [
-      'Shadow DOM UI with "Magic Swap" animations, double-click activation and definition tooltips.',
-      'FastAPI backend with caching to cut latency and API rate-limit pressure.',
+      'Pure JavaScript MV3 content script with DOM Range/Selection replacement, Shadow DOM CSS encapsulation, double-click swap/revert, and async Service Worker messaging.',
+      'Client-side chrome.storage.local cache backed by a FastAPI + slowapi rate-limited LLaMA 3 inference service.',
     ],
   },
   {
@@ -458,9 +401,9 @@ export const experience = [
     period: '2026 – Present',
     link: 'https://www.retentionmarketers.in/',
     shot: shot('retention'),
-    roles: ['product', 'fullstack', 'all'],
+    roles: ['fullstack', 'ai', 'all'],
     points: [
-      'Customer-reactivation business for local retailers: data cleanup, campaign creation, WhatsApp broadcasting and delivery tracking.',
+      'Customer-reactivation SaaS for local retailers: data cleanup, campaign creation, WhatsApp broadcasting and delivery tracking.',
       'Built the client-facing website and the WhatsApp workflow on the Meta Cloud API, taking it from discovery to live, revenue-generating delivery.',
       'Designed a prepaid, usage-based pricing model and own campaign operations after launch.',
     ],
@@ -469,7 +412,7 @@ export const experience = [
     role: 'Equal-Contribution Co-Author',
     org: 'ICETTACS 2026 · peer-reviewed',
     period: '2026',
-    roles: ['ai', 'data', 'all'],
+    roles: ['ai', 'all'],
     points: [
       'Fine-tuned IndicBART on 38,000+ scraped article–headline pairs for Konkani & Assamese summarisation.',
       'ROUGE-L 76.88 for Konkani, a 1,910% gain over the Lead-1 baseline, using a Marathi proxy-token strategy (BERTScore F1 0.8934).',
@@ -480,7 +423,7 @@ export const experience = [
     role: 'Hackathon Team Lead',
     org: 'Multiple national-level hackathons',
     period: 'Ongoing',
-    roles: ['all', 'product'],
+    roles: ['all', 'fullstack', 'ai'],
     points: [
       'Led teams through ambiguous problem statements under tight deadlines, focused on AI/ML and full-stack products.',
       'Pitched and defended technical decisions to judges, in plain language for non-technical audiences.',
@@ -488,32 +431,31 @@ export const experience = [
   },
   {
     role: 'Social Media Head',
-    org: 'Astronomy BU Club, Bennett University',
+    org: 'Astronomy Club · University Chapter',
     period: '2024 – 2025',
-    roles: ['all', 'product'],
+    roles: ['all'],
     points: ['Led outreach and content strategy for a 500+ member community, driving measurable growth in event participation.'],
   },
 ];
 
 export const skillGroups = [
-  { title: 'Languages', roles: ['all', 'backend', 'fullstack', 'ai', 'data'], items: ['Python', 'JavaScript', 'TypeScript', 'Java', 'C++', 'SQL', 'C'] },
-  { title: 'Backend', roles: ['backend', 'fullstack'], items: ['Node.js', 'Express', 'FastAPI', 'Django / DRF', 'Spring Boot', 'REST', 'WebSockets', 'Redis caching', 'JWT auth'] },
-  { title: 'Frontend', roles: ['fullstack'], items: ['React', 'Next.js', 'Tailwind', 'React Router', 'Context API', 'WebRTC'] },
-  { title: 'Data & Infra', roles: ['backend', 'fullstack', 'data'], items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'pgvector', 'Docker', 'GitHub Actions', 'AWS', 'Vercel', 'Render'] },
-  { title: 'GenAI', roles: ['ai', 'product'], items: ['RAG', 'AI agents', 'MCP', 'LangGraph', 'LLaMA 3', 'Groq', 'OpenAI', 'ChromaDB', 'Prompt engineering'] },
-  { title: 'ML & Vision', roles: ['ai', 'data'], items: ['PyTorch', 'YOLOv8', 'OpenCV', 'CNN / BiLSTM', 'Whisper', 'Librosa', 'Quantization'] },
-  { title: 'Data Science', roles: ['data'], items: ['Pandas', 'NumPy', 'Scikit-learn', 'XGBoost', 'ARIMA / SARIMAX', 'Hypothesis testing', 'Feature engineering'] },
-  { title: 'Fundamentals', roles: ['all', 'backend', 'fullstack', 'ai', 'data'], items: ['DSA', 'OOP', 'DBMS', 'Operating Systems', 'Networks', 'System Design', 'LLD'] },
+  { title: 'Backend', roles: ['all', 'backend', 'fullstack'], items: ['Django / DRF', 'Django Channels', 'FastAPI', 'Flask', 'Node.js', 'Express.js', 'Spring Boot', 'REST APIs', 'WebSockets', 'JWT auth'] },
+  { title: 'Frontend', roles: ['all', 'fullstack'], items: ['React 19', 'Next.js 16', 'TypeScript', 'JavaScript (ES6+)', 'Tailwind CSS', 'Chrome MV3', 'Shadow DOM', 'WebRTC'] },
+  { title: 'Data & Infra', roles: ['all', 'backend', 'fullstack'], items: ['PostgreSQL (Supabase)', 'Redis (Lua / Pub-Sub)', 'SQLite', 'ChromaDB', 'MongoDB', 'pgvector', 'Docker', 'GitHub Actions CI/CD', 'Vercel', 'Render'] },
+  { title: 'GenAI & Agents', roles: ['all', 'ai'], items: ['RAG pipelines', 'AI agents', 'MCP', 'LangGraph', 'LLaMA 3', 'Groq', 'OpenAI', 'Faster-Whisper', 'Edge-TTS', 'Prompt engineering'] },
+  { title: 'Languages', roles: ['all', 'backend', 'fullstack', 'ai'], items: ['Python', 'JavaScript', 'TypeScript', 'Java', 'C++', 'SQL', 'C'] },
+  { title: 'ML & Vision', roles: ['ai'], items: ['PyTorch', 'YOLOv8', 'OpenCV', 'CNN / BiLSTM', 'Librosa', 'Quantization', 'ONNX'] },
+  { title: 'Fundamentals', roles: ['all', 'backend', 'fullstack', 'ai'], items: ['DSA (LeetCode 1700+)', 'OOP', 'DBMS', 'Operating Systems', 'Networks', 'System Design', 'LLD'] },
   { title: 'Java ecosystem', roles: ['backend'], items: ['Spring Security', 'Spring Data JPA', 'Spring AI', 'Concurrency', 'JUnit 5', 'Maven'] },
 ];
 
 /** Primary programming languages per project, for the "filter by language" control. */
 const projectLanguages = {
   clippy: ['Java'], intelliride: ['Java'], creatoros: ['Java', 'TypeScript'], 'seat-engine': ['Java'],
-  'payment-journey': ['TypeScript', 'Python'], careconnect: ['Python'], lumenrtc: ['JavaScript', 'Python'],
-  hungerheaven: ['JavaScript'], upsc: ['TypeScript'], edumedha: ['TypeScript'], voxprep: ['Python', 'TypeScript'],
+  'payment-journey': ['TypeScript', 'Python'], careconnect: ['Python'], lumenrtc: ['TypeScript', 'Python'],
+  hungerheaven: ['JavaScript'], upsc: ['TypeScript'], voxprep: ['Python', 'TypeScript'],
   'shorts-engine': ['Python'], mangascribe: ['Python', 'TypeScript'], matsya: ['Python'], raga: ['Python'],
-  football: ['Python'], recapture: ['Python'], election: ['Python'], transvolt: ['Python'],
+  football: ['Python'], recapture: ['Python'],
   'finance-agent': ['Python'], lexiswap: ['JavaScript', 'Python'], 'issue-radar': ['JavaScript'], netview: ['Python'],
 };
 projects.forEach((p) => { p.languages = projectLanguages[p.id] || []; });
@@ -521,24 +463,8 @@ projects.forEach((p) => { p.languages = projectLanguages[p.id] || []; });
 export const languageColors = { Python: '#3572A5', JavaScript: '#f1e05a', TypeScript: '#3178c6', Java: '#b07219' };
 export const languages = ['Python', 'JavaScript', 'TypeScript', 'Java'];
 
-/** Order of the headline projects in the grid (a mix of stacks, deployed work first). */
-export const spotlight = ['lumenrtc', 'voxprep', 'hungerheaven', 'clippy', 'shorts-engine', 'intelliride'];
-
-/** Role-specific resumes; `roles` decides which one the page offers for the current lens. */
-const resumeFile = (name) => `${import.meta.env.BASE_URL}resumes/${name}`;
-export const resumes = [
-  { id: 'sde', title: 'Software Engineer', bestFor: 'SDE / SWE generalist roles', roles: ['all'], file: resumeFile('Aditya_Sharma_Software_Engineer_Resume.pdf') },
-  { id: 'backend', title: 'Backend Engineer', bestFor: 'Django, FastAPI, Redis, real-time systems', roles: ['backend'], file: resumeFile('Aditya_Sharma_Backend_Resume.pdf') },
-  { id: 'java', title: 'Java Developer', bestFor: 'Core Java & Spring Boot roles', roles: [], file: resumeFile('Aditya_Sharma_Java_Developer_Resume.pdf') },
-  { id: 'fullstack', title: 'Full-Stack Developer', bestFor: 'MERN, React and Next.js roles', roles: ['fullstack'], file: resumeFile('Aditya_Sharma_Full_Stack_Resume.pdf') },
-  { id: 'genai', title: 'GenAI / LLM Engineer', bestFor: 'RAG, agents and LLM products', roles: ['ai'], file: resumeFile('Aditya_Sharma_GenAI_Resume.pdf') },
-  { id: 'research', title: 'AI / ML Research', bestFor: 'ML, NLP and research internships', roles: [], file: resumeFile('Aditya_Sharma_AI_ML_Research_Resume.pdf') },
-  { id: 'data', title: 'Data Scientist', bestFor: 'Forecasting, statistics and ML', roles: ['data'], file: resumeFile('Aditya_Sharma_Data_Science_Resume.pdf') },
-  { id: 'product', title: 'Business / Product Analyst', bestFor: "Product, consulting and founder's office", roles: ['product'], file: resumeFile('Aditya_Sharma_Business_Product_Resume.pdf') },
-];
-resumes.forEach((r) => { r.thumb = r.file.replace(/\.pdf$/, '.jpg'); });
-
-export const resumeForLens = (lens) => resumes.find((r) => r.roles.includes(lens)) || resumes[0];
+/** Order of the headline projects in the grid (AI, Backend, and Full-Stack spotlight). */
+export const spotlight = ['lumenrtc', 'voxprep', 'lexiswap', 'clippy', 'hungerheaven', 'intelliride'];
 
 /** Smaller or older builds, listed compactly. */
 export const archive = [

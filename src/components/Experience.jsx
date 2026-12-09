@@ -63,8 +63,8 @@ const Experience = ({ actions }) => {
         })}
 
         <li className="relative pl-8">
-          <span className="absolute -left-[7px] top-2 w-3.5 h-3.5 rounded-full bg-black dark:bg-white" />
-          <p className="font-mono text-xs text-gray-500">{profile.education.period}</p>
+          <span className="absolute -left-[7px] top-2 w-3.5 h-3.5 rounded-full bg-emerald-500" />
+          <p className="font-mono text-xs text-emerald-600 dark:text-emerald-400">{profile.education.period}</p>
           <h3 className="mt-1 text-2xl font-bold tracking-tight flex items-center gap-2">
             <GraduationCap size={22} /> {profile.education.degree}
           </h3>
