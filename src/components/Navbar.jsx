@@ -16,23 +16,24 @@ const Navbar = ({ dark, actions }) => {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-
-    // highlight the section currently in view
-    const observer = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
-      { rootMargin: '-45% 0px -50% 0px' },
-    );
-    sections.forEach((s) => {
-      const el = document.getElementById(s.id);
-      if (el) observer.observe(el);
-    });
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      observer.disconnect();
+    const updateNav = () => {
+      const y = window.scrollY;
+      setScrolled(y > 24);
+      if (y < 180) {
+        setActive('');
+        return;
+      }
+      const probe = y + window.innerHeight * 0.35;
+      let current = '';
+      for (const s of sections) {
+        const el = document.getElementById(s.id);
+        if (el && el.offsetTop <= probe) current = s.id;
+      }
+      setActive(current);
     };
+    updateNav();
+    window.addEventListener('scroll', updateNav, { passive: true });
+    return () => window.removeEventListener('scroll', updateNav);
   }, []);
 
   const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
@@ -43,7 +44,7 @@ const Navbar = ({ dark, actions }) => {
         scrolled ? 'backdrop-blur-xl bg-white/75 dark:bg-black/60 border-b border-gray-200/70 dark:border-white/10' : ''
       }`}
     >
-      <nav className="max-w-[1400px] mx-auto flex items-center justify-between px-4 sm:px-6 md:px-12 lg:px-24 h-16">
+      <nav className="max-w-[1240px] mx-auto flex items-center justify-between px-4 sm:px-6 md:px-10 lg:px-16 h-16">
         <a href="#top" className="flex items-center gap-2 font-black tracking-tighter text-lg" aria-label="Back to top">
           <span className="grid place-items-center w-8 h-8 rounded-lg bg-black text-white dark:bg-white dark:text-black text-xs">AS</span>
           <span className="hidden sm:inline">Aditya Sharma</span>

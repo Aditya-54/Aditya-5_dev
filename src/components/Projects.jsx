@@ -1,43 +1,57 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Github, Search, X } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, ChevronUp, Github, Search, X } from 'lucide-react';
 import { categoryMeta, languageColors, languages, projects, roles, spotlight } from '../data/content';
 import { matchesLens, useLens } from '../lib/lens';
 import BrowserFrame from './BrowserFrame';
 import Cover from './Cover';
 import SectionHeading from './SectionHeading';
 
-const ProjectCard = ({ project, actions, big }) => {
+const ProjectCard = ({ project, actions, featured }) => {
   const meta = categoryMeta[project.category];
+  const frameHeight = featured ? 236 : 192;
+  const maxChips = featured ? 5 : 4;
+
   return (
     <motion.article
       layout
-      initial={{ opacity: 0, scale: 0.97 }}
+      initial={{ opacity: 0, scale: 0.98 }}
       animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.97 }}
-      transition={{ duration: 0.25 }}
-      className={`group card p-3 min-w-0 flex flex-col hover:-translate-y-1 hover:shadow-[0_24px_60px_-30px_rgba(0,0,0,0.45)] transition-[transform,box-shadow] duration-300 ${big ? 'md:col-span-2' : ''}`}
+      exit={{ opacity: 0, scale: 0.98 }}
+      transition={{ duration: 0.22 }}
+      className="group card h-full p-3.5 min-w-0 flex flex-col hover:-translate-y-1 hover:shadow-[0_24px_60px_-30px_rgba(0,0,0,0.4)] transition-[transform,box-shadow] duration-300"
     >
-      <button onClick={() => actions.openProject(project)} className="block text-left" aria-label={`Open ${project.title} case study`}>
+      <button onClick={() => actions.openProject(project)} className="block w-full text-left" aria-label={`Open ${project.title} case study`}>
         {project.shot ? (
-          <BrowserFrame url={project.live} height={big ? 280 : 200}>
-            <img src={project.shot} alt={`${project.title} screenshot`} loading="lazy"
-                 className={`scroll-shot w-full object-cover object-top ${project.tallShot ? 'is-tall' : 'h-full'}`} />
+          <BrowserFrame url={project.live} height={frameHeight}>
+            <img
+              src={project.shot}
+              alt={`${project.title} screenshot`}
+              loading="lazy"
+              className={`scroll-shot w-full object-cover object-top ${project.tallShot ? 'is-tall' : 'h-full'}`}
+            />
           </BrowserFrame>
         ) : (
-          <Cover project={project} height={big ? 312 : 232} />
+          <Cover project={project} height={frameHeight + 28} />
         )}
       </button>
 
-      <div className="px-2 pt-4 pb-1 flex-1 flex flex-col">
-        <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.15em] text-gray-500">
+      <div className="px-1.5 pt-4 pb-1 flex-1 flex flex-col">
+        <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-gray-500">
           <span className="w-1.5 h-1.5 rounded-full" style={{ background: `hsl(${meta.hue} 80% 55%)` }} />
           {meta.label}
           {project.client && (
-            <span className="rounded-full bg-amber-100 text-amber-800 dark:bg-amber-400/15 dark:text-amber-300 px-2 py-0.5 normal-case tracking-normal">Client work</span>
+            <span className="rounded-full bg-amber-100 text-amber-800 dark:bg-amber-400/15 dark:text-amber-300 px-2 py-0.5 normal-case tracking-normal">
+              Client work
+            </span>
           )}
-          {project.live && <span className="ml-auto inline-flex items-center gap-1.5 normal-case tracking-normal text-emerald-600 dark:text-emerald-400"><span className="live-dot" /> Live</span>}
+          {project.live && (
+            <span className="ml-auto inline-flex items-center gap-1.5 normal-case tracking-normal text-emerald-600 dark:text-emerald-400">
+              <span className="live-dot" /> Live
+            </span>
+          )}
         </div>
+
         <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-gray-500">
           {project.languages.map((l) => (
             <span key={l} className="inline-flex items-center gap-1.5">
@@ -45,23 +59,49 @@ const ProjectCard = ({ project, actions, big }) => {
             </span>
           ))}
         </div>
+
         <button onClick={() => actions.openProject(project)} className="text-left mt-2">
-          <h3 className={`${big ? 'text-2xl' : 'text-xl'} font-bold tracking-tight group-hover:underline underline-offset-4 decoration-2`}>{project.title}</h3>
+          <h3 className={`${featured ? 'text-2xl' : 'text-xl'} font-bold tracking-tight group-hover:underline underline-offset-4 decoration-2`}>
+            {project.title}
+          </h3>
           <p className="text-sm text-gray-500">{project.subtitle}</p>
         </button>
-        <p className={`mt-3 text-sm text-gray-600 dark:text-gray-400 ${big ? '' : 'line-clamp-3'}`}>{project.summary}</p>
-        <div className="mt-4 flex flex-wrap gap-1.5">
-          {project.tech.slice(0, big ? 8 : 4).map((t) => <span key={t} className="chip">{t}</span>)}
-          {!big && project.tech.length > 4 && <span className="chip">+{project.tech.length - 4}</span>}
+
+        <p className="mt-2.5 text-sm text-gray-600 dark:text-gray-400 line-clamp-3 leading-relaxed">
+          {project.summary}
+        </p>
+
+        <div className="mt-3.5 flex flex-wrap gap-1.5">
+          {project.tech.slice(0, maxChips).map((t) => (
+            <span key={t} className="chip">{t}</span>
+          ))}
+          {project.tech.length > maxChips && (
+            <span className="chip">+{project.tech.length - maxChips}</span>
+          )}
         </div>
-        <div className="mt-auto pt-5 flex items-center gap-2">
-          <button onClick={() => actions.openProject(project)} className="text-sm font-semibold hover:opacity-70">Read case study →</button>
+
+        <div className="mt-auto pt-4 border-t border-dashed border-gray-200 dark:border-white/10 mt-4 flex items-center gap-2">
+          <button onClick={() => actions.openProject(project)} className="text-sm font-semibold hover:opacity-70">
+            Read case study →
+          </button>
           <div className="ml-auto flex gap-1">
-            <a href={project.repo} target="_blank" rel="noreferrer" className="grid place-items-center w-8 h-8 rounded-full hover:bg-black/5 dark:hover:bg-white/10" aria-label={`${project.title} on GitHub`}>
+            <a
+              href={project.repo}
+              target="_blank"
+              rel="noreferrer"
+              className="grid place-items-center w-8 h-8 rounded-full hover:bg-black/5 dark:hover:bg-white/10"
+              aria-label={`${project.title} on GitHub`}
+            >
               <Github size={16} />
             </a>
             {project.live && (
-              <a href={project.live} target="_blank" rel="noreferrer" className="grid place-items-center w-8 h-8 rounded-full hover:bg-black/5 dark:hover:bg-white/10" aria-label={`Open ${project.title} live site`}>
+              <a
+                href={project.live}
+                target="_blank"
+                rel="noreferrer"
+                className="grid place-items-center w-8 h-8 rounded-full hover:bg-black/5 dark:hover:bg-white/10"
+                aria-label={`Open ${project.title} live site`}
+              >
                 <ArrowUpRight size={16} />
               </a>
             )}
@@ -76,9 +116,9 @@ const Projects = ({ actions }) => {
   const { lens, setLens } = useLens();
   const [query, setQuery] = useState('');
   const [lang, setLang] = useState('all');
+  const [showAll, setShowAll] = useState(false);
   const role = roles.find((r) => r.id === lens);
 
-  // Projects for the current role, before the language/search filters (used for the counts).
   const forRole = useMemo(() => {
     const rank = (p) => (spotlight.includes(p.id) ? spotlight.indexOf(p.id) : spotlight.length);
     return projects
@@ -99,9 +139,16 @@ const Projects = ({ actions }) => {
     () => Object.fromEntries(languages.map((l) => [l, forRole.filter((p) => p.languages.includes(l)).length])),
     [forRole],
   );
-  const unfiltered = !query && lang === 'all';
 
-  // A language with no projects in the newly chosen role would show an empty grid.
+  const isFiltering = Boolean(query.trim()) || lang !== 'all' || lens !== 'all';
+  const displayed = isFiltering || showAll ? visible : visible.slice(0, 6);
+  const hiddenCount = Math.max(0, visible.length - displayed.length);
+
+  // Split displayed into top 2 flagship cards (2-col symmetric) and remaining cards (symmetric 2-col or 3-col)
+  const useFlagshipRow = !isFiltering && displayed.length >= 2;
+  const flagship = useFlagshipRow ? displayed.slice(0, 2) : [];
+  const rest = useFlagshipRow ? displayed.slice(2) : displayed;
+
   useEffect(() => {
     if (lang !== 'all' && !counts[lang]) setLang('all');
   }, [counts, lang]);
@@ -109,17 +156,17 @@ const Projects = ({ actions }) => {
   return (
     <section id="work" className="section-padding">
       <SectionHeading eyebrow={lens === 'all' ? 'Selected work' : `Filtered for ${role.label}`} white="My" gray="Projects">
-        {visible.length} projects{lens !== 'all' ? ` relevant to ${role.label}` : ''}{lang !== 'all' ? ` written in ${lang}` : ''}. Click any card for the full case study.
+        {visible.length} projects{lens !== 'all' ? ` relevant to ${role.label}` : ''}{lang !== 'all' ? ` written in ${lang}` : ''}. Click any card for the full architecture case study.
       </SectionHeading>
 
-      <div className="flex flex-col sm:flex-row gap-3 sm:items-center mb-8">
+      <div className="flex flex-col sm:flex-row gap-3 sm:items-center mb-6">
         <label className="relative flex-1 max-w-md">
           <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search by name or tech: React, YOLO, Redis…"
-            className="w-full rounded-full border border-gray-300 dark:border-white/15 bg-transparent pl-10 pr-10 py-2.5 text-sm placeholder:text-gray-400 focus:outline-none focus:border-black dark:focus:border-white"
+            className="w-full rounded-full border border-gray-300 dark:border-white/15 bg-transparent pl-10 pr-10 py-2 text-sm placeholder:text-gray-400 focus:outline-none focus:border-black dark:focus:border-white"
           />
           {query && (
             <button onClick={() => setQuery('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-black dark:hover:text-white" aria-label="Clear search">
@@ -143,7 +190,7 @@ const Projects = ({ actions }) => {
       </div>
 
       {/* Filter by programming language */}
-      <div className="flex items-center gap-2 mb-8 overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0" role="group" aria-label="Filter by language">
+      <div className="flex items-center gap-2 mb-8 overflow-x-auto pb-1 -mx-4 px-4 sm:mx-0 sm:px-0" role="group" aria-label="Filter by language">
         <span className="eyebrow shrink-0 mr-1">Language</span>
         {['all', ...languages].map((l) => {
           const on = lang === l;
@@ -166,13 +213,41 @@ const Projects = ({ actions }) => {
         })}
       </div>
 
-      <motion.div layout className="grid md:grid-cols-2 xl:grid-cols-3 grid-flow-row-dense gap-6">
+      {flagship.length > 0 && (
+        <div className="grid md:grid-cols-2 gap-6 mb-6 items-stretch">
+          {flagship.map((p) => (
+            <ProjectCard key={p.id} project={p} actions={actions} featured />
+          ))}
+        </div>
+      )}
+
+      <motion.div
+        layout
+        className={`grid gap-6 items-stretch ${
+          !isFiltering && !showAll ? 'md:grid-cols-2' : 'md:grid-cols-2 xl:grid-cols-3'
+        }`}
+      >
         <AnimatePresence mode="popLayout">
-          {visible.map((p, i) => (
-            <ProjectCard key={p.id} project={p} actions={actions} big={unfiltered && i < 2} />
+          {rest.map((p) => (
+            <ProjectCard key={p.id} project={p} actions={actions} featured={false} />
           ))}
         </AnimatePresence>
       </motion.div>
+
+      {!isFiltering && visible.length > 6 && (
+        <div className="mt-8 flex justify-center">
+          <button
+            onClick={() => setShowAll((v) => !v)}
+            className="btn-ghost text-xs uppercase tracking-[0.14em]"
+          >
+            {showAll ? (
+              <>Show featured 6 <ChevronUp size={15} /></>
+            ) : (
+              <>Show all {visible.length} projects ({hiddenCount} more) <ChevronDown size={15} /></>
+            )}
+          </button>
+        </div>
+      )}
 
       {visible.length === 0 && (
         <p className="text-center text-gray-500 py-16">

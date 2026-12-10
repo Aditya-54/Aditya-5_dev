@@ -64,27 +64,35 @@ const GitHubActivity = () => {
     const recent = repos.slice(0, 6);
 
     body = (
-      <div className="grid lg:grid-cols-[1fr_1.4fr] gap-6">
-        <div className="card p-6">
-          <div className="grid grid-cols-2 gap-4">
-            <div><div className="text-4xl font-black">{repos.length}</div><div className="text-sm text-gray-500">public repos</div></div>
-            <div><div className="text-4xl font-black flex items-center gap-1">{stars}<Star size={22} className="fill-current" /></div><div className="text-sm text-gray-500">stars earned</div></div>
+      <div className="grid lg:grid-cols-[1fr_1.4fr] gap-6 items-stretch">
+        <div className="card p-6 flex flex-col justify-between">
+          <div>
+            <div className="grid grid-cols-2 gap-4">
+              <div><div className="text-4xl font-black">{repos.length}</div><div className="text-sm text-gray-500">public repos</div></div>
+              <div><div className="text-4xl font-black flex items-center gap-1">{stars}<Star size={22} className="fill-current" /></div><div className="text-sm text-gray-500">stars earned</div></div>
+            </div>
+            <h3 className="eyebrow mt-7 mb-3">Languages by repo</h3>
+            <div className="flex h-2.5 rounded-full overflow-hidden" role="img" aria-label="Language breakdown">
+              {langs.map(([l, n]) => (
+                <span key={l} style={{ width: `${(n / totalWithLang) * 100}%`, background: LANG_COLORS[l] || '#888' }} title={`${l}: ${n}`} />
+              ))}
+            </div>
+            <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm">
+              {langs.slice(0, 8).map(([l, n]) => (
+                <li key={l} className="flex items-center gap-2">
+                  <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ background: LANG_COLORS[l] || '#888' }} />
+                  <span className="truncate">{l}</span>
+                  <span className="ml-auto text-gray-500 tabular-nums">{n}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-          <h3 className="eyebrow mt-8 mb-3">Languages by repo</h3>
-          <div className="flex h-3 rounded-full overflow-hidden" role="img" aria-label="Language breakdown">
-            {langs.map(([l, n]) => (
-              <span key={l} style={{ width: `${(n / totalWithLang) * 100}%`, background: LANG_COLORS[l] || '#888' }} title={`${l}: ${n}`} />
-            ))}
+          <div className="mt-6 pt-4 border-t border-dashed border-gray-200 dark:border-white/10 flex items-center justify-between text-xs text-gray-500">
+            <span>500+ contributions logged</span>
+            <a href={profile.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-semibold text-black dark:text-white hover:underline underline-offset-4">
+              @{profile.githubUser} <ArrowUpRight size={13} />
+            </a>
           </div>
-          <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm">
-            {langs.slice(0, 8).map(([l, n]) => (
-              <li key={l} className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ background: LANG_COLORS[l] || '#888' }} />
-                <span className="truncate">{l}</span>
-                <span className="ml-auto text-gray-500 tabular-nums">{n}</span>
-              </li>
-            ))}
-          </ul>
         </div>
 
         <div className="card p-2">

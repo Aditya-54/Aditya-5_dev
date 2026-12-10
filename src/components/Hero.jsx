@@ -18,13 +18,13 @@ const Hero = ({ actions }) => {
   };
 
   return (
-    <section id="top" className="relative pt-28 md:pt-36 pb-16 overflow-hidden">
+    <section id="top" className="relative pt-24 md:pt-28 pb-12 md:pb-14 overflow-hidden">
       {/* soft spotlight */}
       <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[600px] rounded-full bg-gradient-to-b from-black/[0.04] dark:from-white/[0.07] to-transparent blur-3xl" />
 
-      <div className="relative max-w-[1400px] mx-auto px-4 sm:px-6 md:px-12 lg:px-24">
+      <div className="relative max-w-[1240px] mx-auto px-4 sm:px-6 md:px-10 lg:px-16">
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-8">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-6">
             <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 px-3 py-1 text-xs font-medium">
               <span className="live-dot" /> Open for internships &amp; full-time roles
             </span>
@@ -33,11 +33,11 @@ const Hero = ({ actions }) => {
             </span>
           </div>
 
-          <h1 className="text-[3.4rem] leading-[0.9] sm:text-7xl md:text-8xl lg:text-[9.5rem] font-black tracking-tighter">
+          <h1 className="text-[3.1rem] leading-[0.9] sm:text-7xl md:text-8xl lg:text-[8.25rem] font-black tracking-tighter">
             Aditya <span className="text-muted-light dark:text-[#3a3a3a]">Sharma</span>
           </h1>
 
-          <div className="mt-8 min-h-[4.5rem] md:min-h-[5.5rem] max-w-4xl">
+          <div className="mt-5 min-h-[3.8rem] md:min-h-[4.5rem] max-w-4xl">
             <AnimatePresence mode="wait">
               <motion.p
                 key={lens}
@@ -45,7 +45,7 @@ const Hero = ({ actions }) => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.25 }}
-                className="text-xl md:text-3xl font-light leading-snug text-gray-600 dark:text-gray-400"
+                className="text-lg md:text-2xl font-light leading-snug text-gray-600 dark:text-gray-400"
               >
                 {current.tagline}
               </motion.p>
@@ -58,7 +58,7 @@ const Hero = ({ actions }) => {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.15 }}
-          className="mt-10"
+          className="mt-7"
         >
           <div className="flex items-center justify-between gap-4 mb-3">
             <p className="eyebrow">Hiring for · tailor this page</p>
@@ -94,7 +94,7 @@ const Hero = ({ actions }) => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="mt-10 flex flex-wrap items-center gap-3"
+          className="mt-7 flex flex-wrap items-center gap-2.5"
         >
           <a href="#work" className="btn-primary">
             See the work <ArrowDown size={16} />
@@ -115,18 +115,25 @@ const Hero = ({ actions }) => {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.4 }}
-          className="mt-16 grid grid-cols-2 md:grid-cols-5 border-t border-gray-200 dark:border-white/10"
+          className="mt-10 grid grid-cols-2 md:grid-cols-5 border-t border-gray-200 dark:border-white/10"
         >
-          {stats.map((s, i) => (
-            <div
-              key={s.label}
-              className={`pt-6 pb-2 pr-4 ${i > 0 ? 'md:border-l md:pl-6' : ''} ${i % 2 === 1 ? 'border-l pl-4 md:pl-6' : ''} border-gray-200 dark:border-white/10`}
-            >
-              <dd className="text-3xl md:text-4xl font-black tracking-tight">{s.value}</dd>
-              <dt className="mt-1 text-sm font-semibold">{s.label}</dt>
-              <p className="text-xs text-muted-light dark:text-gray-500 mt-0.5">{s.note}</p>
-            </div>
-          ))}
+          {stats.map((s, i) => {
+            const isLast = i === stats.length - 1;
+            return (
+              <div
+                key={s.label}
+                className={`pt-5 pb-3 pr-4 ${
+                  isLast ? 'col-span-2 md:col-span-1 border-t md:border-t-0' : ''
+                } ${i >= 2 && !isLast ? 'border-t md:border-t-0' : ''} ${
+                  i > 0 ? 'md:border-l md:pl-6' : ''
+                } ${i % 2 === 1 && !isLast ? 'border-l pl-4 md:pl-6' : ''} border-gray-200 dark:border-white/10`}
+              >
+                <dd className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight">{s.value}</dd>
+                <dt className="mt-1 text-sm font-semibold">{s.label}</dt>
+                <p className="text-xs text-muted-light dark:text-gray-500 mt-0.5">{s.note}</p>
+              </div>
+            );
+          })}
         </motion.dl>
       </div>
     </section>

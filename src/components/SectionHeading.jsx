@@ -7,7 +7,7 @@ const SectionHeading = ({ eyebrow, white, gray, children }) => (
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true, margin: '-80px' }}
     transition={{ duration: 0.5 }}
-    className="mb-10 md:mb-14"
+    className="mb-8 md:mb-10"
   >
     <p className="eyebrow mb-4">{eyebrow}</p>
     <h2 className="heading-giant">
